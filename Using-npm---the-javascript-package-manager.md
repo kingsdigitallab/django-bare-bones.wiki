@@ -10,7 +10,7 @@ The npm tool will keep package.json/package-lock.json updated automatically each
 
 To load the relevant javascript / css files from the django templates, use the following pattern:
 
-<script src="{% static 'jquery/dist/jquery.min.js' %}"></script>
+`<script src="{% static 'jquery/dist/jquery.min.js' %}"></script>`
 
 **Note the absence of 'vendor' in the path**. The path on disk is MYPROJECT/node_modules/jquery/dist/jquery.min.js .
 
@@ -18,7 +18,7 @@ To load the relevant javascript / css files from the django templates, use the f
 
 ## how do I install a new css or js package?
 
-npm i vue
+`npm i vue`
 
 download latest version of vue.js inside node_modules folder in your project and add vue.js to package.json
 
@@ -30,25 +30,25 @@ Search for it on the npm website https://www.npmjs.com/ to find documentation an
 
 First try to download all the required packages for your project (based on package.json/packages-lock.json):
 
-npm i
+`npm i`
 
 If it is still not there, maybe it's not required yet. Use the following command to see what's installed.
 
 ## How can I see which packages are installed?
 
-npm list
+`npm list`
 
 ## How do I uninstall a package?
 
-npm uninstall vue
+`npm uninstall vue`
 
 ## How can I upgrade a package?
 
 For a minor upgrade e.g. vue 1.0 => vue 1.4
 
-npm up vue
+`npm up vue`
 
 For a major upgrade e.g. vue 1 => vue 2
 
-npm up vue@2
+`npm up vue@2`
 
