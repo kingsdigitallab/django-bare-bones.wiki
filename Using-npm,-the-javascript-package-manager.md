@@ -4,7 +4,7 @@ Since bare-bones version 0.5 (Jan 2019) the javascript and css packages are no l
 
 The list of required packages is saved in a couple of files in your project: package.json and packages-lock.json. Those files are part of the repository but node_module isn't. This is because the content of node_modules can be recreated locally based on package.json and package-lock.json.
 
-The npm tool will keep package.json/package-lock.json updated automatically each time you install or uninstall a package, so you don't need to edit them manually.
+**The npm tool will keep package.json/package-lock.json updated automatically each time you install or uninstall a package, so you don't need to edit them manually**.
 
 # Django templates
 
