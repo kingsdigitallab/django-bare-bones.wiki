@@ -22,6 +22,10 @@ To load the relevant javascript / css files from the django templates, use the f
 
 download latest version of vue.js inside node_modules folder in your project and add vue.js to package.json
 
+To install a particular version:
+
+`npm i vue@1` or `npm i vue@1.2.3`
+
 ## how do I know the name of the package to install?
 
 Search for it on the npm website https://www.npmjs.com/ to find documentation and installation instructions. Most javascript and css packages will tell you which package name to use with npm on their website or github page.
@@ -56,4 +60,4 @@ For a major upgrade e.g. vue 1 => vue 2
 
 When you install a package, npm uses the latest version by default and stores that exact version number in package-lock.json. When another developer get your modified package-json.json in a git pull and runs npm i, it will install that specific version. The same will happen when you deploy to the servers. This means that by default all the packages are exactly the sames on all the machines: there is no risk of accidental upgrade during deployment and reproducing bugs is much more deterministic.
 
-package.json stores the major version number and it won't let you make major (i.e. backward incompatible) upgrades without you explicitly asking for it. See answer to previous question.
+package.json stores the major version number and **it won't let you make major (i.e. backward incompatible) upgrades without you explicitly asking for it**. See answer to previous question.
