@@ -1,6 +1,6 @@
 # Introduction
 
-Since version 0.5 the javascript and css packages are no longer stored in the repository, inside the assets/vendor folder. Instead we use a tool called npm to download and install them inside node_modules folder. This supersedes the bower tool and the bower.json file.
+Since bare-bones version 0.5 (Jan 2019) the javascript and css packages are no longer stored in the repository, inside the assets/vendor folder. Instead we use a tool called npm to download and install them inside node_modules folder. This supersedes the bower tool and the bower.json file.
 
 The list of required packages is saved in a couple of files in your project: package.json and packages-lock.json. Those files are part of the repository but node_module isn't. This is because the content of node_modules can be recreated locally based on package.json and package-lock.json.
 
