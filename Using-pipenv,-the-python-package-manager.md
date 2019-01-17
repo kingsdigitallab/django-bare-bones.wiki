@@ -2,7 +2,9 @@ Since version 0.5 of bare-bones, **pipenv** replaces **pip** and **virtualenv** 
 
 In your vagrant VM and on the servers, the virtual environment is now located under MYPROJECT/.venv.
 
-## How do activate the virtual environment?
+Please read the following FAQ and take note of the subtle differences with pip and npm.
+
+## How do activate a virtual environment?
 
 First change to your project directory then call
 
@@ -38,8 +40,8 @@ This will upgrade the package but within the version constraints defined in Pipl
 
 ## How do I list installed packages?
 
-`pip freeze` returns a flat list of all the packages installed in your VE.
-`pipenv graph` gives you the same list as a dependency tree.
+* `pip freeze` returns a flat list of all the packages installed in your VE
+* `pipenv graph` gives you the same list as a dependency tree
 
 ## pipenv is not working on the server, why?
 
