@@ -1,4 +1,4 @@
-Since version 0.5 of bare-bones, **pipenv** replaces **pip** and **virtualenv** on both the vagrant VM and the staged environment. pipenv is very similar to npm in that it maintains a list of installed packages and their version in a couple of files: **Pipfile** and **Pipfile-lock** (they are often called Pipfiles). Pipfile can be compared to requirements.txt and Pipfile-lock contains the exact versions installed, their hash and all dependent packages.
+Since version 0.5 of bare-bones, **pipenv** replaces **pip** and **virtualenv** on both the vagrant VM and the staged environment. pipenv is very similar to npm in that it maintains a list of installed packages and their version in a couple of files: **Pipfile** and **Pipfile.lock** (they are often called Pipfiles). Pipfile can be compared to requirements.txt and Pipfile.lock contains the exact versions installed, their hash and all dependent packages.
 
 In your vagrant VM and on the servers, the virtual environment is now located under MYPROJECT/.venv.
 
@@ -28,7 +28,7 @@ Please make sure **you do NOT use pip to install/uninstall packages**. If you us
 
 `pipenv sync && pipenv clean`
 
-This is actually what the fab deployment does to ensure that the server has exactly the same versions as the Pipfile-lock pushed to the repo.
+This is actually what the fab deployment does to ensure that the server has exactly the same versions as the Pipfile.lock pushed to the repo.
 
 It is also good practice to call that after a git pull to make sure your packages are in line with the repo.
 
@@ -36,7 +36,7 @@ It is also good practice to call that after a git pull to make sure your package
 
 `pipenv update PACKAGENAME`
 
-This will upgrade the package but within the version constraints defined in Piplock.
+This will upgrade the package but within the version constraints defined in Pipfile.
 
 ## How do I list installed packages?
 
@@ -53,7 +53,7 @@ pipenv must be installed by root on the server.
 
 pipenv uses a similar file called Pipfile. 
 
-You can convert an existing requirements.txt to Pipfile by doing `pipenv install`, pipenv will read requirements.txt, install its content then create Pipfile and Pipfile-lock. After that make sure you delete requirements.txt and add Pipfiles to your repository.
+You can convert an existing requirements.txt to Pipfile by doing `pipenv install`, pipenv will read requirements.txt, install its content then create Pipfile and Pipfile.lock. After that make sure you delete requirements.txt and add Pipfiles to your repository.
 
 ### What about requirements-dev.txt?
 
@@ -61,7 +61,7 @@ Many pipenv commands accepts the -d flag which tells it to work with dev package
 
 ## Which files should be in my repo?
 
-Pipfile and Pipfile-lock but .venv shoud be ignored.
+Pipfile and Pipfile.lock but .venv shoud be ignored.
 
 ## How do I create a new virtual environment and where does it live?
 
