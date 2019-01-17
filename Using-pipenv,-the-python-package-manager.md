@@ -20,9 +20,9 @@ or
 
 `pipenv uninstall PACKAGENAME`
 
-Please make sure **you do NOT use pip to install/uninstall packages**. If you use pip, the Pipfiles won't be updated.
+These commands also update your Pipfiles, so no need to modify them manually. 
 
-install and uninstall will also update your Pipfiles.
+Please make sure **you do NOT use pip to install/uninstall packages**. If you use pip, the Pipfiles won't be updated.
 
 ## How do I update my packages to the exact same versions defined in the repository?
 
