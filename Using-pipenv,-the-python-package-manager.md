@@ -28,7 +28,7 @@ install and uninstall will also update your Pipfiles.
 
 `pipenv sync && pipenv clean`
 
-This is actually what the fab deployment does to ensure that the server has exactly the same versions as the ones pushed on the repo.
+This is actually what the fab deployment does to ensure that the server has exactly the same versions as the Pipfile-lock pushed to the repo.
 
 It is also good practice to call that after a git pull to make sure your packages are in line with the repo.
 
