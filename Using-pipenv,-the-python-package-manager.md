@@ -4,6 +4,8 @@ In your vagrant VM and on the servers, the virtual environment is now located un
 
 ## How do activate the virtual environment?
 
+First change to your project directory then call
+
 `pipenv shell` (and leave by calling `exit`)
 
 or
@@ -55,3 +57,10 @@ Here are two possible ways to force pipenv to use .venv
 * `PIPENV_VENV_IN_PROJECT=1 pipenv install`
 
 bare-bones uses .venv and excludes it from git (see .gitignore).
+
+## can I use pipenv just like pip?
+
+There are a few notable differences which are important to be aware of to avoid any unpleasant surprises:
+
+https://github.com/pypa/pipenv/issues/3428
+
