@@ -15,11 +15,26 @@ or
 ## How do I (un)install python packages?
 
 `pipenv install PACKAGENAME`
+
 `pipenv uninstall PACKAGENAME`
 
 Please make sure **you do NOT use pip to install/uninstall packages**. If you use pip, the Pipfiles won't be updated.
 
 install and uninstall will also update your Pipfiles.
+
+## How do I update my packages to the exact same versions defined in the repository?
+
+`pipenv sync && pipenv clean`
+
+This is actually what the fab deployment does to ensure that the server has exactly the same versions as the ones pushed on the repo.
+
+It is also good practice to call that after a git pull to make sure your packages are in line with the repo.
+
+## How do I manually upgrade a package?
+
+`pipenv update PACKAGENAME`
+
+This will upgrade the package but within the version constraints defined in Piplock.
 
 ## How do I list installed packages?
 
