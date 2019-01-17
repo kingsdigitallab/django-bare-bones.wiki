@@ -4,9 +4,11 @@ In your vagrant VM and on the servers, the virtual environment is now located un
 
 ## How do activate the virtual environment?
 
-`pipenv shell`
+`pipenv shell` (and leave by calling `exit`)
+
 or
-`. .venv/bin/activate`
+
+`. .venv/bin/activate` (and leave by calling `deactivate`)
 
 ## How do I (un)install python packages?
 
@@ -34,7 +36,7 @@ pipenv uses a similar file called Pipfile.
 
 You can convert an existing requirements.txt to Pipfile by doing `pipenv install`, pipenv will read requirements.txt, install its content then create Pipfile and Pipfile-lock. After that make sure you delete requirements.txt and add Pipfiles to your repository.
 
-## What about requirements-dev.txt?
+### What about requirements-dev.txt?
 
 Many pipenv commands accepts the -d flag which tells it to work with dev packages. If you do pipenv install -d X, X will be installed in your VE and added to Pipfile but under a separate section called [dev-packages].
 
@@ -42,14 +44,14 @@ Many pipenv commands accepts the -d flag which tells it to work with dev package
 
 Pipfile and Pipfile-lock but .venv shoud be ignored.
 
-## Where is my virtual environment?
+## How do I create a new virtual environment and where does it live?
 
 By default pipenv stores VEs under your home folder and remember the association between a VE and a project path. So if you go into a brand new project folder and execute `pipenv install`, pipenv will create a new VE and from that point on each time you call pipenv from within your project dir (or subdir) it will use that VE.
 
 This is good on your local machine but not in a shared set up like a staging environment. The solution for shared instances is to use .venv folder in your project folder. .venv is special folder name that pipenv detects and uses if it exists (like npm does with node_modules).
 
 Here are two possible ways to force pipenv to use .venv
-`mkdir .venv && pipenv install`
-`PIPENV_VENV_IN_PROJECT=1 pipenv install`
+* `mkdir .venv && pipenv install`
+* `PIPENV_VENV_IN_PROJECT=1 pipenv install`
 
 bare-bones uses .venv and excludes it from git (see .gitignore).
