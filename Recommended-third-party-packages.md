@@ -1,0 +1,9 @@
+The following packages have been deployed in at least on KDL project and are actively maintained. Feel free to add more things here.
+
+## Python
+
+[wagtailmenus](https://github.com/rkhleics/wagtailmenus): allow to create custom menus in wagtail admin (compatible with Wagtail tree structure and menu fields) and comes with powerful template tags and templates.
+[puput](https://github.com/APSL/puput): news/blog for wagtail, very close to wagtail demo implementation; easy to customise/re-template, not intrusive and works out of the box.
+
+## Javascript
+
