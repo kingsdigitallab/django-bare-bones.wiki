@@ -7,3 +7,4 @@ The following packages have been deployed in at least one KDL project and are ac
 
 ## Javascript
 
+* [vue.js](https://github.com/vuejs/vue): front-end reactive UI framework to generate html dynamically based on javascript data. Note that this package is included by default in bare-bones. (GN, Jan 2019)
