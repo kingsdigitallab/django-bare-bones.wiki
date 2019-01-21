@@ -61,3 +61,10 @@ For a major upgrade e.g. vue 1 => vue 2
 When you install a package, npm uses the latest version by default and stores that exact version number in package-lock.json. When another developer get your modified package-json.json in a git pull and runs npm i, it will install that specific version. The same will happen when you deploy to the servers. This means that by default all the packages are exactly the sames on all the machines: there is no risk of accidental upgrade during deployment and reproducing bugs is much more deterministic.
 
 package.json stores the major version number and **it won't let you make major (i.e. backward incompatible) upgrades without you explicitly asking for it**. See answer to previous question.
+
+## How do I upgrade npm on the VM or server?
+
+First make sure n is installed (`sudo su; sudo npm install n -g; exit`), then run this command:
+
+`sudo n stable`
+
