@@ -1,4 +1,4 @@
-The following packages have been deployed in at least on KDL project and are actively maintained. Feel free to add more things here.
+The following packages have been deployed in at least one KDL project and are actively maintained. Feel free to add more things here.
 
 ## Python
 
