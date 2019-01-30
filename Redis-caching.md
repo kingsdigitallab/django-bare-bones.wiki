@@ -21,5 +21,31 @@ WRONG EXAMPLE: CACHES['default']['LOCATION'] = '127.0.0.1:6379:' + CACHE_REDIS_D
 
 Redis should be installed by default on the server VMs. If not, you can type 'apt install redis-server' to install it and 'service redis start' to start it.
 
-# 
+## What is the cache used for?
 
+Django and third party apps can use their own cache or the default one. For instance you can cache blocks of django templates which are expensive to generate (e.g. result of heavy database queries). You can also cache intermediate results of the business or application logic on the server side.
+
+Django-compressor uses the default cache. But if it is not working it will default to file caching. In the cache it will save the blocks of html that point to the minified and aggregated assets in PRJ/static/CACHE/js|css .
+
+## How can I test if the cache is actually used?
+
+`./manage.py shell -c "from django.core.cache import caches; print(caches['default']); caches['default'].set('k1', 'v1'); print('Cache is working' if (caches['default'].get('k1') == 'v1') else 'Cache is NOT WORKING')"`
+
+This will give you the type of the default cache (You should see Redis in the name), and on the second line, whether the cache is working or not.
+
+## How can I see values in the cache?
+
+Use redis-cli from the command line to enter redis interactive shell (apt install redis-tools, if missing).
+
+From there you can use the following commands:
+
+# show all the keys
+keys * 
+# set a key=value
+set MYKEY MYVALUE
+# get the value of a key
+get MYKEY
+# remove a key
+del MYKEY
+# change to a different database number (default is 0)
+select NUMBER
