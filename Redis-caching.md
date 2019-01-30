@@ -4,8 +4,8 @@ Default Django caching uses redis. Currently if Redis is not installed on the VM
 
 settings/base.py uses 0 and your local.py on stg site should redefine the url to like this:
 
-CACHE_REDIS_DATABASE = '1'
-CACHES['default']['LOCATION'] = 'redis://127.0.0.1:6379/' + CACHE_REDIS_DATABASE
+`CACHE_REDIS_DATABASE = '1'`
+`CACHES['default']['LOCATION'] = 'redis://127.0.0.1:6379/' + CACHE_REDIS_DATABASE`
 
 On dev site, use '2'.
 
