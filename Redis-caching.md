@@ -39,13 +39,13 @@ Use redis-cli from the command line to enter redis interactive shell (apt instal
 
 From there you can use the following commands:
 
-# show all the keys
-keys * 
-# set a key=value
-set MYKEY MYVALUE
-# get the value of a key
-get MYKEY
-# remove a key
-del MYKEY
-# change to a different database number (default is 0)
-select NUMBER
+`# show all the keys`
+`keys * `
+`# set a key=value`
+`set MYKEY MYVALUE`
+`# get the value of a key`
+`get MYKEY`
+`# remove a key`
+`del MYKEY`
+`# change to a different database number (default is 0)`
+`select NUMBER`
