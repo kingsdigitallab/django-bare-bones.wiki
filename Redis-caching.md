@@ -20,7 +20,7 @@ WRONG EXAMPLE: `CACHES['default']['LOCATION'] = '127.0.0.1:6379:' + CACHE_REDIS_
 
 ## How to install Redis?
 
-Redis should be installed by default on the server VMs. If not, you can type 'apt install redis-server' to install it and 'service redis start' to start it.
+Redis should be installed by default on the server VMs. If not, you can type `apt install redis-server` to install it and `service redis start` to start it.
 
 ## What is the cache used for?
 
@@ -35,6 +35,8 @@ Change into your project, activate the virtual environment and paste the followi
 `./manage.py shell -c "from django.core.cache import caches; print(caches['default']); caches['default'].set('k1', 'v1'); print('Cache is working' if (caches['default'].get('k1') == 'v1') else 'Cache is NOT WORKING')"`
 
 This will give you the type of the default cache (You should see Redis in the name), and on the second line, whether the cache is working or not.
+
+If you get a negative result, please check that Redis is actually running and that your settings are correct and distinct from other sites on that VM.
 
 ## How can I see values in the cache?
 
