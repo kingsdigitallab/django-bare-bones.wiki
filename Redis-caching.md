@@ -26,7 +26,9 @@ Redis should be installed by default on the server VMs. If not, you can type `ap
 
 Django and third party apps can use their own cache or the default one. For instance you can cache blocks of django templates which are expensive to generate (e.g. result of heavy database queries). You can also cache intermediate results of the business or application logic on the server side.
 
-Django-compressor uses the default cache. But if it is not working it will default to file caching. In the cache it will save the blocks of html that point to the minified and aggregated assets in PRJ/static/CACHE/js|css .
+**Wagtail**, for instance, will cache things like the path to the home page of your site.
+
+**Django-compressor** uses the default cache. But if it is not working it will default to file caching. In the cache it will save the blocks of html that point to the minified and aggregated assets in PRJ/static/CACHE/js|css .
 
 ## How can I test if the cache is actually used?
 
