@@ -14,7 +14,7 @@ Please be aware that due to a **bug in bare-bones**, the url for dev and stg con
 * the protocol was missing
 * the database number was prefixed with : instead of /
 
-Also, please take extra care about the numbering, make sure different instances don't use the same number.
+Also, please be very careful about the numbering, **make sure different instances don't use the same number**.
 
 WRONG EXAMPLE: `CACHES['default']['LOCATION'] = '127.0.0.1:6379:' + CACHE_REDIS_DATABASE`
 
