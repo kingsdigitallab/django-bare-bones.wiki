@@ -1,8 +1,8 @@
-Bare-bones default Django caching uses Redis. Currently if Redis is not installed on the VM, accesses to the cache will fail silently which can negatively affect performances but shouldn't cause any error. There is a single Redis service shared by all the sites. The service offers multiple database, each one has it's own number, 0 for live/local site, 1 for staging and 2 for dev.
+Bare-bones default Django caching uses Redis. **Currently if Redis is not installed on the VM, accesses to the cache will fail silently which can negatively affect performances but shouldn't cause any error**. There is a single Redis service running on the VM shared by all three sites for that project. The service offers multiple databases, each one has its own number, 0 for live/local site, 1 for staging and 2 for dev.
 
 ## Settings
 
-settings/base.py uses 0 and your local.py on stg site should redefine the url to like this:
+settings/base.py uses 0 and your local.py on stg site should redefine the url like this:
 
 `CACHE_REDIS_DATABASE = '1'`
 
@@ -10,7 +10,7 @@ settings/base.py uses 0 and your local.py on stg site should redefine the url to
 
 On dev site, use '2'.
 
-Please be aware that due to a **bug in bare-bones**, the url for dev and stg contained to errors:
+Please be aware that due to a **bug in bare-bones**, the url for dev and stg contained two errors:
 * the protocol was missing
 * the database number was prefixed with : instead of /
 
