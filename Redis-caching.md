@@ -58,3 +58,16 @@ del MYKEY
 # change to a different database number (default is 0)
 select NUMBER
 ```
+
+## Something's messed up after setting up Redis?
+
+Some apps like django-compressor can lose the plot after making change to the default cache. If you want to start from fresh then go to the terminal, activate your virtualenv and do the following:
+
+```
+cd PROJ_ROOT
+rm -rf static/CACHE/*
+./manage clear_cache
+touch PROJ/wsgi.py
+```
+
+Do a hard-reload on the web pages that lost their assets, it should now work fine.
