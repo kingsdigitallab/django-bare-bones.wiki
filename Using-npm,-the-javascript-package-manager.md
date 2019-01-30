@@ -68,3 +68,8 @@ First make sure n is installed (`sudo su; sudo npm install n -g; exit`), then ru
 
 `sudo n stable`
 
+That doesn't always work, so you might want to try:
+
+`sudo npm install npm@latest -g`
+
+https://stackoverflow.com/a/6237400/3748764
