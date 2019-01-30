@@ -1,4 +1,4 @@
-Default Django caching uses redis. Currently if Redis is not installed on the VM, accesses to the cache will fail silently which can negatively affect performances but should cause any error. There is a single Redis service shared by all the sites. The service offers multiple database, each one has it's own number, 0 for live/local site, 1 for staging and 2 for dev.
+Bare-bones default Django caching uses Redis. Currently if Redis is not installed on the VM, accesses to the cache will fail silently which can negatively affect performances but shouldn't cause any error. There is a single Redis service shared by all the sites. The service offers multiple database, each one has it's own number, 0 for live/local site, 1 for staging and 2 for dev.
 
 ## Settings
 
