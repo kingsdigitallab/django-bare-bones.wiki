@@ -30,6 +30,8 @@ Django-compressor uses the default cache. But if it is not working it will defau
 
 ## How can I test if the cache is actually used?
 
+Change into your project, activate the virtual environment and paste the following as a single ommand in the terminal.
+
 `./manage.py shell -c "from django.core.cache import caches; print(caches['default']); caches['default'].set('k1', 'v1'); print('Cache is working' if (caches['default'].get('k1') == 'v1') else 'Cache is NOT WORKING')"`
 
 This will give you the type of the default cache (You should see Redis in the name), and on the second line, whether the cache is working or not.
@@ -40,13 +42,15 @@ Use **redis-cli** from the command line to enter redis interactive shell (`apt i
 
 From there you can use the following commands:
 
-`# show all the keys`
-`keys * `
-`# set a key=value`
-`set MYKEY MYVALUE`
-`# get the value of a key`
-`get MYKEY`
-`# remove a key`
-`del MYKEY`
-`# change to a different database number (default is 0)`
-`select NUMBER`
+```
+# show all the keys
+keys * 
+# set a key=value
+set MYKEY MYVALUE
+# get the value of a key
+get MYKEY
+# remove a key
+del MYKEY
+# change to a different database number (default is 0)
+select NUMBER
+```
