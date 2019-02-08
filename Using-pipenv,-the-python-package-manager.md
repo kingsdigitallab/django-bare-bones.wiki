@@ -4,6 +4,14 @@ In your vagrant VM and on the servers, the virtual environment is now located un
 
 Please read the following FAQ and take note of the subtle differences with pip and npm.
 
+## can I use pipenv just like pip?
+
+No! Please read below for more info about basic operations such as installing, removing, upgrading and deploying packages.
+
+Some principles are quite different as well, see some high-level principles in this post:
+
+https://github.com/pypa/pipenv/issues/3428#issuecomment-452551151
+
 ## How do activate a virtual environment?
 
 First change to your project directory then call
@@ -34,7 +42,7 @@ Without --selective-upgrade, pipenv will lock all packages, that is, it will try
 
 `pipenv uninstall` on its own will not uninstall dependent packages even if they are no longer needed.
 
-`pipenv uninstall --all` will remove all Pipfile packages from your virtual env but leave them in your Pipfile!
+`pipenv uninstall --all-dev` will remove all Pipfile packages (even non-dev!) from your virtual env and Pipfile (--all doesn't remove them from Pipfile).
 
 ## How do I update virtual environment to the exact same versions defined in the repository?
 
@@ -46,9 +54,15 @@ It is also good practice to call that after a git pull to make sure your package
 
 ## How do I manually upgrade a package?
 
-`pipenv update --keep-outdated PACKAGENAME`
+`pipenv update --selective-upgrade PACKAGENAME`
 
 This will upgrade the package but within the version constraints defined in your Pipfile. 
+
+NOTE that there seems to be a bug in the current version (2018.11.26) and **ALL packages will be updated**!
+
+If that is an issue for you, you can try the following:
+
+`pipenv uninstall PACKAGENAME && pipenv install --selective-upgrade "PACKAGENAME<X"`
 
 ### notes
 
@@ -94,18 +108,12 @@ Here are two possible ways to force pipenv to use .venv
 
 bare-bones uses .venv and excludes it from git (see .gitignore).
 
-## can I use pipenv just like pip?
-
-No, there are a few notable differences which are important to be aware of to avoid any unpleasant surprises:
-
-https://github.com/pypa/pipenv/issues/3428
-
 ## pipenv logic
 
-Pipenv uses at least four sources for package information:
+Pipenv uses at least four sources of package information:
 * pypi: the online repository of python packages;
-* Pipfile: the top-level packages and the version constraints you want in your project;
-* Pipfile.lock: list of all packages in Pipfile and their dependencies with exact version number;
+* Pipfile: the top-level packages and the version constraints you want in your project; (pipenv will never try to change those constraints, unless you pass them explicitly, e.g. pipenv install "requests>2")
+* Pipfile.lock: list of all packages in Pipfile and their dependencies with exact version numbers;
 * VE: the packages actually installed your virtual environment;
 
 **pipenv lock**: recreate Pipfile.lock from Piplock and pypi. It recalculate highest possible version number of the Pipfile packages and their dependencies taking into account the version constraints in Pipfile AND the dependency constraints between packages (e.g. A requires B < 2).
@@ -120,6 +128,5 @@ Pipenv uses at least four sources for package information:
 
 `pipenv --rm && rm Pipfile*` will completely remove your VE and Pipfiles
 
-`pipenv update --outdated` will list all installed packages which have newer version in Pypi repository. Note that if there is a version in pypi between your installed version and your Pipfile constraint, it will give you that instead. Otherwise it will give you the most recent version in Pypi.
-
+`pipenv update --outdated` will list all installed packages which have newer version in Pypi repository. Note that if there is a version in pypi between your installed version and your Pipfile version constraint, it will give you that instead. Otherwise it will give you the most recent version in Pypi.
 
