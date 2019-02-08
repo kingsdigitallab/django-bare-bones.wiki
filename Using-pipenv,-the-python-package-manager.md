@@ -24,6 +24,8 @@ These commands also update your Pipfiles, so no need to modify them manually.
 
 Please make sure **you do NOT use pip to install/uninstall packages**. If you use pip, the Pipfiles won't be updated.
 
+pipenv uninstall will also uninstall dependent packages if they are no longer needed.
+
 ## How do I update my packages to the exact same versions defined in the repository?
 
 `pipenv sync && pipenv clean`
@@ -34,13 +36,13 @@ It is also good practice to call that after a git pull to make sure your package
 
 ## How do I manually upgrade a package?
 
-`pipenv update PACKAGENAME`
+`pipenv update --keep-outdated PACKAGENAME`
 
 This will upgrade the package but within the version constraints defined in your Pipfile. 
 
 Important to note that:
-* other unrelated packages can be upgraded; this counter-intuitive behaviour has been discussed on their repo;
-* the upgrade is constrained by dependencies & Pipfile;
+* don't forget --keep-outdated flag otherwise **other unrelated packages will be upgraded**; this counter-intuitive behaviour has been discussed on their repo;
+* the upgrade is constrained by packages dependencies & Pipfile;
 
 Please check the package was actually upgraded (using pipenv graph). If it wasn't check your Pipfile and other packages holding them back in Pipfile.lock.
 
