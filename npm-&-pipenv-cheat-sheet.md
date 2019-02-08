@@ -12,7 +12,7 @@ pipenv install --selective-upgrade "P<2"
 npm uninstall P
 pipenv uninstall P && pipenv clean
 
-# install all required packages
+# install all packages required for the project
 npm i
 pipenv install
 
