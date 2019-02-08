@@ -64,9 +64,11 @@ If that is an issue for you, you can try the following:
 
 `pipenv uninstall PACKAGENAME && pipenv install --selective-upgrade "PACKAGENAME<X"`
 
+https://github.com/pypa/pipenv/issues/2412
+
 ### notes
 
-* don't forget --keep-outdated flag otherwise **other unrelated packages will be upgraded**; this counter-intuitive behaviour has been discussed on their repo;
+* don't forget --selective-upgrade flag otherwise **other unrelated packages will be upgraded**; this counter-intuitive behaviour has been discussed on their repo; See https://github.com/pypa/pipenv/issues/2665
 * the upgrade is constrained by packages dependencies & Pipfile;
 
 Please check the package was actually upgraded (using pipenv graph). If it wasn't check your Pipfile and other packages holding them back in Pipfile.lock.
