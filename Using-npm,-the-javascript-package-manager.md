@@ -54,7 +54,7 @@ For a minor upgrade e.g. vue 1.0 => vue 1.4
 
 For a major upgrade e.g. vue 1 => vue 2
 
-`npm up vue@2`
+`npm i vue@2`
 
 ## How does npm manage versions?
 
