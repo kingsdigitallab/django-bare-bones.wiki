@@ -17,7 +17,9 @@ or
 ## How do I (un)install python packages?
 
 `pipenv install --selective-upgrade PACKAGENAME`
-or
+
+or, with a version constraint:
+
 `pipenv install --selective-upgrade "PACKAGENAME<2"`
 
 `pipenv uninstall PACKAGENAME && pipenv clean`
@@ -28,13 +30,13 @@ These commands update your Pipfiles, so no need to modify them manually.
 
 Please make sure **you do NOT use pip to install/uninstall packages**. If you use pip, the Pipfiles won't be updated.
 
-Without --selective-upgrade, pipenv will lock all packages, that is it will try to upgrade all packages.
+Without --selective-upgrade, pipenv will lock all packages, that is, it will try to upgrade all packages.
 
 `pipenv uninstall` on its own will not uninstall dependent packages even if they are no longer needed.
 
 `pipenv uninstall --all` will remove all Pipfile packages from your virtual env but leave them in your Pipfile!
 
-## How do I update my packages to the exact same versions defined in the repository?
+## How do I update virtual environment to the exact same versions defined in the repository?
 
 `pipenv sync && pipenv clean`
 
@@ -57,7 +59,7 @@ Please check the package was actually upgraded (using pipenv graph). If it wasn'
 
 ## How do I list installed packages?
 
-* `pip freeze` returns a flat list of all the packages installed in your VE
+* `pip freeze` returns a flat list of all the packages installed in your VE (whether or not they are in Pipfile)
 * `pipenv graph` gives you the same list as a dependency tree
 
 ## pipenv is not working on the server, why?
@@ -118,4 +120,6 @@ Pipenv uses at least four sources for package information:
 
 `pipenv --rm && rm Pipfile*` will completely remove your VE and Pipfiles
 
-`pipenv update --outdated` will list all installed packages which have newer version in Pypi repository
+`pipenv update --outdated` will list all installed packages which have newer version in Pypi repository. Note that if there is a version in pypi between your installed version and your Pipfile constraint, it will give you that instead. Otherwise it will give you the most recent version in Pypi.
+
+
