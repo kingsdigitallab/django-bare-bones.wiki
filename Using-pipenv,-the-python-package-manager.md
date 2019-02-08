@@ -16,15 +16,23 @@ or
 
 ## How do I (un)install python packages?
 
-`pipenv install PACKAGENAME`
+`pipenv install --selective-upgrade PACKAGENAME`
+or
+`pipenv install --selective-upgrade "PACKAGENAME<2"`
 
-`pipenv uninstall PACKAGENAME`
+`pipenv uninstall PACKAGENAME && pipenv clean`
 
-These commands also update your Pipfiles, so no need to modify them manually. 
+#### Notes:
+
+These commands update your Pipfiles, so no need to modify them manually. 
 
 Please make sure **you do NOT use pip to install/uninstall packages**. If you use pip, the Pipfiles won't be updated.
 
-pipenv uninstall will also uninstall dependent packages if they are no longer needed.
+Without --selective-upgrade, pipenv will lock all packages, that is it will try to upgrade all packages.
+
+`pipenv uninstall` on its own will not uninstall dependent packages even if they are no longer needed.
+
+`pipenv uninstall --all` will remove all Pipfile packages from your virtual env but leave them in your Pipfile!
 
 ## How do I update my packages to the exact same versions defined in the repository?
 
@@ -40,7 +48,8 @@ It is also good practice to call that after a git pull to make sure your package
 
 This will upgrade the package but within the version constraints defined in your Pipfile. 
 
-Important to note that:
+### notes
+
 * don't forget --keep-outdated flag otherwise **other unrelated packages will be upgraded**; this counter-intuitive behaviour has been discussed on their repo;
 * the upgrade is constrained by packages dependencies & Pipfile;
 
@@ -105,3 +114,8 @@ Pipenv uses at least four sources for package information:
 
 **pipenv clean**: makes sure your VE doesn't contain any package not defined in your Pipfile.lock
 
+## Other useful commands
+
+`pipenv --rm && rm Pipfile*` will completely remove your VE and Pipfiles
+
+`pipenv update --outdated` will list all installed packages which have newer version in Pypi repository
