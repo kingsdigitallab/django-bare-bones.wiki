@@ -24,12 +24,12 @@ pipenv sync && pipenv clean
 npm list
 pipenv graph
 
-# minor upgrade
+# minor upgrade of one package only
 npm up P
 # pipenv update --selective-upgrade P # Bugged in version 2018-11-26
 pipenv uninstall P && pipenv install --selective-upgrade "P<2" && pipenv clean
 
-# major upgrade
+# major upgrade of one package only
 npm up P@2
 pipenv uninstall P && pipenv install --selective-upgrade "P<3" && pipenv clean
 ```
