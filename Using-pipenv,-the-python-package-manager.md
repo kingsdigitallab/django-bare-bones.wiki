@@ -36,7 +36,13 @@ It is also good practice to call that after a git pull to make sure your package
 
 `pipenv update PACKAGENAME`
 
-This will upgrade the package but within the version constraints defined in Pipfile.
+This will upgrade the package but within the version constraints defined in your Pipfile. 
+
+Important to note that:
+* other unrelated packages can be upgraded; this counter-intuitive behaviour has been discussed on their repo;
+* the upgrade is constrained by dependencies & Pipfile;
+
+Please check the package was actually upgraded (using pipenv graph). If it wasn't check your Pipfile and other packages holding them back in Pipfile.lock.
 
 ## How do I list installed packages?
 
@@ -53,7 +59,7 @@ pipenv must be installed by root on the server.
 
 pipenv uses a similar file called Pipfile. 
 
-You can convert an existing requirements.txt to Pipfile by doing `pipenv install`, pipenv will read requirements.txt, install its content then create Pipfile and Pipfile.lock. After that make sure you delete requirements.txt and add Pipfiles to your repository.
+You can convert an existing requirements.txt to Pipfile by doing `pipenv install`, pipenv will read requirements.txt, install its content then create Pipfile and Pipfile.lock. After that make sure you **delete requirements.txt and add Pipfiles to your repository**.
 
 ### What about requirements-dev.txt?
 
@@ -61,7 +67,7 @@ Many pipenv commands accepts the -d flag which tells it to work with dev package
 
 ## Which files should be in my repo?
 
-Pipfile and Pipfile.lock but .venv shoud be ignored.
+Pipfile and Pipfile.lock but .venv should be ignored by git.
 
 ## How do I create a new virtual environment and where does it live?
 
@@ -77,7 +83,23 @@ bare-bones uses .venv and excludes it from git (see .gitignore).
 
 ## can I use pipenv just like pip?
 
-There are a few notable differences which are important to be aware of to avoid any unpleasant surprises:
+No, there are a few notable differences which are important to be aware of to avoid any unpleasant surprises:
 
 https://github.com/pypa/pipenv/issues/3428
+
+## pipenv logic
+
+Pipenv uses at least four sources for package information:
+* pypi: the online repository of python packages;
+* Pipfile: the top-level packages and the version constraints you want in your project;
+* Pipfile.lock: list of all packages in Pipfile and their dependencies with exact version number;
+* VE: the packages actually installed your virtual environment;
+
+pipenv lock: recreate Pipfile.lock from Piplock and pypi. It recalculate highest possible version number of the Pipfile packages and their dependencies taking into account the version constraints in Pipfile AND the dependency constraints between packages (e.g. A requires B < 2).
+
+pipenv sync: makes sure your VE contains the exact same packages and number as defined in Pipfile.lock
+
+pipenv update: same as pipenv lock && pipenv sync
+
+pipenv clean: makes sure your VE doesn't contain any package not defined in your Pipfile.lock
 
