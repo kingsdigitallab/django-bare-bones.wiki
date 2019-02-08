@@ -34,7 +34,7 @@ Search for it on the npm website https://www.npmjs.com/ to find documentation an
 
 First try to download all the required packages for your project (based on package.json/packages-lock.json):
 
-`npm i`
+`npm ci`
 
 If it is still not there, maybe it's not required yet. Use the following command to see what's installed.
 
