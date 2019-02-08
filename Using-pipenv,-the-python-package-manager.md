@@ -113,10 +113,10 @@ bare-bones uses .venv and excludes it from git (see .gitignore).
 ## pipenv logic
 
 Pipenv uses at least four sources of package information:
-* pypi: the online repository of python packages;
-* Pipfile: the top-level packages and the version constraints you want in your project; (pipenv will never try to change those constraints, unless you pass them explicitly, e.g. pipenv install "requests>2")
-* Pipfile.lock: list of all packages in Pipfile and their dependencies with exact version numbers;
-* VE: the packages actually installed your virtual environment;
+* **pypi**: the online repository of python packages;
+* **Pipfile**: the top-level packages and the version constraints you want in your project; (pipenv will never try to change those constraints, unless you pass them explicitly, e.g. pipenv install "requests>2")
+* **Pipfile.lock**: list of all packages in Pipfile and their dependencies with exact version numbers;
+* **VE**: the packages actually installed your virtual environment;
 
 **pipenv lock**: recreate Pipfile.lock from Piplock and pypi. It recalculate highest possible version number of the Pipfile packages and their dependencies taking into account the version constraints in Pipfile AND the dependency constraints between packages (e.g. A requires B < 2).
 
