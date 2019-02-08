@@ -30,6 +30,6 @@ npm up P
 pipenv uninstall P && pipenv install --selective-upgrade "P<2" && pipenv clean
 
 # major upgrade of one package only
-npm up P@2
+npm i P@2
 pipenv uninstall P && pipenv install --selective-upgrade "P<3" && pipenv clean
 ```
