@@ -95,11 +95,11 @@ Pipenv uses at least four sources for package information:
 * Pipfile.lock: list of all packages in Pipfile and their dependencies with exact version number;
 * VE: the packages actually installed your virtual environment;
 
-pipenv lock: recreate Pipfile.lock from Piplock and pypi. It recalculate highest possible version number of the Pipfile packages and their dependencies taking into account the version constraints in Pipfile AND the dependency constraints between packages (e.g. A requires B < 2).
+**pipenv lock**: recreate Pipfile.lock from Piplock and pypi. It recalculate highest possible version number of the Pipfile packages and their dependencies taking into account the version constraints in Pipfile AND the dependency constraints between packages (e.g. A requires B < 2).
 
-pipenv sync: makes sure your VE contains the exact same packages and number as defined in Pipfile.lock
+**pipenv sync**: makes sure your VE contains the exact same packages and number as defined in Pipfile.lock
 
-pipenv update: same as pipenv lock && pipenv sync
+**pipenv update**: same as pipenv lock && pipenv sync
 
-pipenv clean: makes sure your VE doesn't contain any package not defined in your Pipfile.lock
+**pipenv clean**: makes sure your VE doesn't contain any package not defined in your Pipfile.lock
 
