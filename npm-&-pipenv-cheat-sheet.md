@@ -20,7 +20,7 @@ pipenv install
 npm ci
 pipenv sync && pipenv clean
 
-# list installed packages
+# show versioned dependency tree of installed packages
 npm list
 pipenv graph
 
