@@ -30,7 +30,7 @@ or, with a version constraint:
 
 `pipenv install --selective-upgrade "PACKAGENAME<2"`
 
-`pipenv uninstall PACKAGENAME && pipenv clean`
+`pipenv uninstall --keep-outdated PACKAGENAME && pipenv clean`
 
 #### Notes:
 
@@ -62,7 +62,7 @@ NOTE that there seems to be a bug in the current version (2018.11.26) and **ALL 
 
 If that is an issue for you, you can try the following:
 
-`pipenv uninstall PACKAGENAME && pipenv install --selective-upgrade "PACKAGENAME<X"`
+`pipenv uninstall --keep-outdated PACKAGENAME && pipenv install --selective-upgrade "PACKAGENAME<X"`
 
 https://github.com/pypa/pipenv/issues/2412
 
