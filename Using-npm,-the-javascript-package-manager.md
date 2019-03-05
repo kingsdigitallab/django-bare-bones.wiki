@@ -73,3 +73,8 @@ That doesn't always work, so you might want to try:
 `sudo npm install npm@latest -g`
 
 https://stackoverflow.com/a/6237400/3748764
+
+## How to install npm on a server/outside vagrant?
+
+https://www.npmjs.com/package/npm#super-easy-install
+
