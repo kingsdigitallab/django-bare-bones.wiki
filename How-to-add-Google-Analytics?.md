@@ -7,7 +7,7 @@ You can **either** locate the following line and set Google Analytics ID in sett
 GA_ID = ''
 ```
 
-**Or**, better still, add/replace this line in settings/local.py on the live website instance (requires ssh access to the live server):
+**Or**, better still, add/replace this line in settings/local.py on the live website instance (requires ssh access to the live server, so probably best done by software developer):
 
 ```
 # Google Analytics ID
