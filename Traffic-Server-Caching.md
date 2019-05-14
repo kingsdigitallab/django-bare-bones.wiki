@@ -6,7 +6,7 @@ You sometimes may need to [clear the cache](https://docs.trafficserver.apache.or
 
 ## What are the caching policies?
 
-TrafficServer caches response headers from web server and use that to determine when to request a new version. 
+TrafficServer caches content and response headers from web server and use that to determine when to request a new version. 
 
 See logic here:
 
