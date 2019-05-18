@@ -10,6 +10,5 @@ f = res.facet('myfield')
 ```
 f will only contain 'v1' even if records in the results have also other values for myfield.
 
-Wagtail search over ES does not provide control over the facets, it will returns the 10 most frequent values for each facet (which is a ES5 default) and there is no way to change that.
-
+Wagtail search over ES does not provide control over the facets, it will returns the 10 most frequent values for each facet (which is a ES5 default) and there is no way to change that apart from re-writing part of the ES backend.
 
