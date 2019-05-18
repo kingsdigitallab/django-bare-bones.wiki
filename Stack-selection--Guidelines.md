@@ -1,6 +1,6 @@
 # Which Search Engine?
 
-For large datasets or advanced searches, it is currently recommended to use **Haystack** + **Solr 6** instead of **ElasticSearch** because django-haystack doesn't support ES-5+. Haystack doesn't yet produce schema compatibel with Solr 7.
+For large datasets or advanced searches, it is currently recommended to use **Haystack** + **Solr 6** instead of ElasticSearch because django-haystack doesn't support ES-5+. Haystack doesn't yet produce schema compatibel with Solr 7.
 
 For simple search on less than 100K items use **Wagtail Search** with **Postgresql** backend or ES. Avoid using both ES and Solr in the same project and be aware that Wagtail search is quite limited. 
 
