@@ -2,7 +2,7 @@
 
 For large datasets or advanced searches, it is currently recommended to use Haystack + **Solr** instead of **ElasticSearch** because django-haystack doesn't support ES-5+. 
 
-For simple search on less than 100K items use Wagtail Search with **Postgresql** backend or ES. Avoid using both ES and Solr in the same project, be aware that Wagtail search is quite limited. 
+For simple search on less than 100K items use Wagtail Search with **Postgresql** backend or ES. Avoid using both ES and Solr in the same project and be aware that Wagtail search is quite limited. 
 
 Wagtail search with db or postgresql backend doesn't work well with multi-valued facets. E.g.
 
