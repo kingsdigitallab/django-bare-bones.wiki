@@ -4,8 +4,10 @@ If you need faceted search in your project, it is currently recommended to use *
 
 Wagtail search over relational DB has limited support for facets. E.g. 
 
-`res = MyModel.objects.filter(myfield='v1').search('test')`
-`f = res.facet('myfield')`
+```
+res = MyModel.objects.filter(myfield='v1').search('test')
+f = res.facet('myfield')
+```
 f will only contain 'v1' even if records in the results have also other values for myfield.
 
 Wagtail search over ES does not provide control over the facets, it will returns the 10 most frequent values for each facet (which is a ES5 default) and there is no way to change that.
