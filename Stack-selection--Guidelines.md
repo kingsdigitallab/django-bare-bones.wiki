@@ -1,8 +1,10 @@
 # Which Search Engine?
 
-If you need faceted search in your project, it is currently recommended to use **Solr** instead of **ElasticSearch** for the indexing (because django-haystack doesn't support ES-5+) and use **Postgresql** instead of ElasticSearch for wagtail searches (so you don't end up with both Solr & ES on the VMs). (GN, Jan 2019)
+For large datasets or advanced searches, it is currently recommended to use Haystack + **Solr** instead of **ElasticSearch** because django-haystack doesn't support ES-5+. 
 
-Wagtail search over relational DB has limited support for facets. E.g. 
+For simple search on less than 100K items use Wagtail Search with **Postgresql** backend or ES. Avoid using both ES and Solr in the same project, be aware that Wagtail search is quite limited. 
+
+Wagtail search with db or postgresql backend doesn't work well with multi-valued facets. E.g.
 
 ```
 res = MyModel.objects.filter(myfield='v1').search('test')
