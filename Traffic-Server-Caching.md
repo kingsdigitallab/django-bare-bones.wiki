@@ -15,3 +15,8 @@ https://docs.trafficserver.apache.org/en/latest/admin-guide/configuration/cache-
 In practice, it seems that with our default configuration the static files are cached for 10% of the period between the file timestamp on disk and the last time the timestamp was checked by TS. So if an asset hasn't been updated for a year, a new version may not be requested for up to a month after its deployment (**even if TS has been restarted or its cache cleared recently**). That's why it's best to **always** clear the cache after any live deployment, especially after any package upgrade (Wagtail, Django).
 
 https://docs.trafficserver.apache.org/en/latest/admin-guide/configuration/cache-basics.en.html#modifying-aging-factor-for-freshness-computations
+
+To prevent caching on specific path, add the following the rule to /etc/trafficserver/cache.config :
+
+url_regex=/search.* action=never-cache
+
