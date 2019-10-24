@@ -16,7 +16,10 @@ In practice, it seems that with our default configuration the static files are c
 
 https://docs.trafficserver.apache.org/en/latest/admin-guide/configuration/cache-basics.en.html#modifying-aging-factor-for-freshness-computations
 
-To prevent caching on specific path, add the following the rule to /etc/trafficserver/cache.config :
+## Never cache some paths
 
-url_regex=/search.* action=never-cache
+To prevent caching a specific path, add the following the rule to /etc/trafficserver/cache.config :
 
+```url_regex=/search.* action=never-cache```
+
+(Note, examples in trafficserver doc wrongly include the domain in the regex, it should only use the webpath)
