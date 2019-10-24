@@ -23,3 +23,9 @@ To prevent caching a specific path, add the following the rule to /etc/trafficse
 ```url_regex=/search.* action=never-cache```
 
 (Note, examples in trafficserver doc wrongly include the domain in the regex, it should only use the webpath)
+
+
+## What's Wagtail caching policy?
+
+It seems that by default wagtail only returns the 'Date' in the response header.
+
